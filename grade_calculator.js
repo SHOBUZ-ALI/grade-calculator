@@ -13,7 +13,7 @@ function resetErrorStyles(){
 
 function isValidInput(){
     resetErrorStyles();
-    if(!isValidInput.value){
+    if(isNaN(parseFloat(inputGradeMarks.value))){
     inputGradeMarks.classList.add(error_class);
     errorMessageShow.classList.remove('hidden');
     errorMessageShow.textContent="plz enter a valid number";
@@ -21,7 +21,7 @@ function isValidInput(){
     }
     if(inputGradeMarks.value<0 || inputGradeMarks.value>100){
         inputGradeMarks.classList.add(error_class);
-        errorMessageShow.classList.remove('hiden');
+        errorMessageShow.classList.remove('hidden');
         errorMessageShow.textContent="plz enter number that is above 0 but less than 101";
         return false;
     }
@@ -40,9 +40,9 @@ marksCalculate.addEventListener("click", function(){
     }
     let score=parseFloat(inputGradeMarks.value);
 
-      if(score>0 && score<32){
+      if(score<32){
         showResult.textContent="F";
-    }else if(score>=33 && score<39){
+    }else if(score>=32 && score<39){
         showResult.textContent="D";
     }else if(score>=40 && score<49){
         showResult.textContent="C";
@@ -50,9 +50,9 @@ marksCalculate.addEventListener("click", function(){
         showResult.textContent="B";
     }else if(score>=60 && score<69){
         showResult.textContent="A-";
-    }else if(score>=70 && score<79){
+    }else if(score>=70 && score<=79){
         showResult.textContent="A";
-    }else if(score>=80 && score<100){
+    }else{
         showResult.textContent="A+";
     }
     
