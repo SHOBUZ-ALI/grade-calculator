@@ -16,13 +16,13 @@ function isValidInput(){
     if(isNaN(parseFloat(inputGradeMarks.value))){
     inputGradeMarks.classList.add(error_class);
     errorMessageShow.classList.remove('hidden');
-    errorMessageShow.textContent="plz enter a valid number";
+    errorMessageShow.textContent="Plz enter a valid number";
     return false;
     }
     if(inputGradeMarks.value<0 || inputGradeMarks.value>100){
         inputGradeMarks.classList.add(error_class);
         errorMessageShow.classList.remove('hidden');
-        errorMessageShow.textContent="plz enter number that is above 0 but less than 101";
+        errorMessageShow.textContent="Plz enter number that is above 0 but less than 101";
         return false;
     }
     return true;
