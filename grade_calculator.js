@@ -1,66 +1,60 @@
-const inputGradeMarks=document.getElementById('inputGrade');
-const marksCalculate=document.getElementById('calculator');
-const marksReset=document.getElementById('reset');
-const errorMessageShow=document.getElementById('errorMessage');
-const showResult=document.getElementById('result');
+const inputGradeMarks = document.getElementById("inputGrade");
+const marksCalculate = document.getElementById("calculator");
+const marksReset = document.getElementById("reset");
+const errorMessageShow = document.getElementById("errorMessage");
+const showResult = document.getElementById("result");
 
-let error_class='border-red-500';
+let error_class = "border-red-500";
 
-function resetErrorStyles(){
-    inputGradeMarks.classList.remove(error_class);
-    errorMessageShow.classList.add('hidden');
+function resetErrorStyles() {
+  inputGradeMarks.classList.remove(error_class);
+  errorMessageShow.classList.add("hidden");
 }
 
-function isValidInput(){
-    resetErrorStyles();
-    if(isNaN(parseFloat(inputGradeMarks.value))){
+function isValidInput() {
+  resetErrorStyles();
+  if (isNaN(parseFloat(inputGradeMarks.value))) {
     inputGradeMarks.classList.add(error_class);
-    errorMessageShow.classList.remove('hidden');
-    errorMessageShow.textContent="Plz enter a valid number";
+    errorMessageShow.classList.remove("hidden");
+    errorMessageShow.textContent = "Plz enter a valid number";
     return false;
-    }
-    if(inputGradeMarks.value<0 || inputGradeMarks.value>100){
-        inputGradeMarks.classList.add(error_class);
-        errorMessageShow.classList.remove('hidden');
-        errorMessageShow.textContent="Plz enter number that is above 0 but less than 101";
-        return false;
-    }
-    return true;
+  }
+  if (inputGradeMarks.value < 0 || inputGradeMarks.value > 100) {
+    inputGradeMarks.classList.add(error_class);
+    errorMessageShow.classList.remove("hidden");
+    errorMessageShow.textContent =
+      "Plz enter number that is above 0 but less than 101";
+    return false;
+  }
+  return true;
 }
 
+marksCalculate.addEventListener("click", function () {
+  if (!isValidInput()) {
+    return;
+  }
+  let score = parseFloat(inputGradeMarks.value);
 
-
-
-
-
-
-marksCalculate.addEventListener("click", function(){
-    if(!isValidInput()){
-        return;
-    }
-    let score=parseFloat(inputGradeMarks.value);
-
-      if(score<32){
-        showResult.textContent="F";
-    }else if(score>=32 && score<39){
-        showResult.textContent="D";
-    }else if(score>=40 && score<49){
-        showResult.textContent="C";
-    }else if(score>=50 && score<59){
-        showResult.textContent="B";
-    }else if(score>=60 && score<69){
-        showResult.textContent="A-";
-    }else if(score>=70 && score<=79){
-        showResult.textContent="A";
-    }else{
-        showResult.textContent="A+";
-    }
-    
+  if (score < 32) {
+    showResult.textContent = "F";
+  } else if (score >= 32 && score < 39) {
+    showResult.textContent = "D";
+  } else if (score >= 40 && score < 49) {
+    showResult.textContent = "C";
+  } else if (score >= 50 && score < 59) {
+    showResult.textContent = "B";
+  } else if (score >= 60 && score < 69) {
+    showResult.textContent = "A-";
+  } else if (score >= 70 && score <= 79) {
+    showResult.textContent = "A";
+  } else {
+    showResult.textContent = "A+";
+  }
 });
 
-marksReset.addEventListener('click',function(){
-inputGradeMarks.value='';
-showResult.textContent='';
-errorMessageShow.textContent='';
-resetErrorStyles();
+marksReset.addEventListener("click", function () {
+  inputGradeMarks.value = "";
+  showResult.textContent = "";
+  errorMessageShow.textContent = "";
+  resetErrorStyles();
 });
